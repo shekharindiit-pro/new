@@ -1,0 +1,65 @@
+<!--ion-header>
+  <ion-toolbar>
+    <ion-title>get-started</ion-title>
+  </ion-toolbar>
+</ion-header-->
+
+<ion-content>
+  <div class="center-bgs">
+    <img src="assets/images/logo.png" class="logo-centr" />
+    <div class="bottom-cont">
+      <h4>Welcome!</h4>
+      <p>
+        PeopleLinx mobile is a sales dialer, lead generation and productivity
+        application.
+      </p>
+      <div class="bottom-btns">
+        <ion-button
+          color="light"
+          expand="full"
+          shape="round"
+          routerLink="/login"
+          >Sign In</ion-button
+        >
+        <ion-button
+          color="light"
+          expand="full"
+          fill="outline"
+          shape="round"
+          routerLink="/signup"
+          >Create New Account</ion-button
+        >
+      </div>
+     <div class="bottom-all" *ngIf="hide_social_connect == 0">
+   <!--  <div class="bottom-all"> -->
+      <div class="or-ss">
+        <span> Sign Up with </span>
+      </div>
+      <div class="bottom-btns flex-ss">
+        <ion-button
+          color="medium"
+          expand="full"
+          fill="outline"
+          shape="round"
+          (click)="googleSignIn()"
+          ><img
+            src="assets/images/google.png"
+            class="icon-cs"
+          />Google</ion-button
+        >
+       <!--  <ion-button
+          color="medium"
+          expand="full"
+          fill="outline"
+          shape="round"
+          (click)="fbLogin()"
+          ><img
+            src="assets/images/facebook.png"
+            class="icon-cs"
+          />Facebook</ion-button
+        > -->
+      </div>
+    </div>
+    </div>
+  </div>
+</ion-content>

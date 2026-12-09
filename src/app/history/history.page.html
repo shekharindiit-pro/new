@@ -1,0 +1,144 @@
+<ion-header [translucent]="false" class="header-home" align-title="center">
+  <ion-toolbar lines="none">
+    <ion-buttons slot="start" class="bg-back" routerLink="/home">
+      <ion-icon name="chevron-back-outline"></ion-icon>
+    </ion-buttons>
+    <ion-title class="ttl-left"> History </ion-title>
+    <ion-buttons slot="end" (click)="toggleClass()">
+      <ion-icon name="search-outline"></ion-icon>
+    </ion-buttons>
+    <!-- <ion-buttons slot="end"> -->
+    <!-- <img src="assets/images/history.png" class="icon-header"> -->
+    <!-- </ion-buttons> -->
+  </ion-toolbar>
+  <div *ngIf="hideMesearch" search>
+    <ion-searchbar
+      mode="md"
+      placeholder="Search..."
+      (ionInput)="searchHistory($event)"
+      [(ngModel)]="search"
+    ></ion-searchbar>
+  </div>
+</ion-header>
+
+<ion-content>
+  <ion-list class="list-all" *ngIf="history?.length>0">
+    <ion-item lines="none" *ngFor="let item of history">
+      <ion-avatar slot="start">
+        <img src="{{main_web_url}}assets/images/profile.jfif" />
+      </ion-avatar>
+      <ion-label>
+        <h2 *ngIf="(errors.indexOf(item?.name)==-1)">{{item?.name}}</h2>
+        <h2 *ngIf="(errors.indexOf(item?.name)>=0)">{{item?.email}}</h2>
+        <p class="text-ttl">{{item.title}}</p>
+        <p class="text-ttl">{{item.company}}</p>
+        <p>{{item.created_at | amTimeAgo}}</p>
+      </ion-label>
+      <span slot="end" class="btn-call">
+        <img src="assets/images/going.png" />
+      </span>
+    </ion-item>
+  </ion-list>
+  <ion-list class="list-all" *ngIf="history?.length==0">
+    <ion-item lines="none">
+      <ion-label>
+        <p class="text-ttl ion-text-center">No Data Found.</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+  <a href="javascript:void(0);" class="dail-btn" (click)="openDialer()">
+        <img src="assets/images/dailer.png" /> Dialer
+      </a>
+  <ion-infinite-scroll threshold="100px" (ionInfinite)="loadData($event)">
+    <ion-infinite-scroll-content
+      loadingSpinner="bubbles"
+      loadingText="Loading more data..."
+    >
+    </ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+</ion-content>
+<div call_popup *ngIf="hideMe">
+  <div class="call_box">
+      <ion-button close_call (click)="hide()"><ion-icon name="close"></ion-icon></ion-button>
+      <div class="forms-ss">
+        <ion-input
+          placeholder=""
+          class="bordr-in"
+          readonly
+          [(ngModel)]="call_number"
+        ></ion-input>
+      </div>
+      <ion-row>
+        <ion-col class="ion-text-center" size="12">
+        <ion-item count_item lines="none">
+          <div count_no (click) = "updateNumber(1)">
+            <h2>1</h2>
+          </div>
+          <div count_no (click) = "updateNumber(2)">
+            <h2>2</h2>
+          </div>
+          <div count_no (click) = "updateNumber(3)">
+            <h2>3</h2>
+          </div>
+          </ion-item>
+        </ion-col>
+        <ion-col class="ion-text-center" size="12">
+        <ion-item count_item lines="none">
+          <div count_no (click) = "updateNumber(4)">
+            <h2>4</h2>
+          </div>
+          <div count_no (click) = "updateNumber(5)">
+            <h2>5</h2>
+          </div>
+          <div count_no (click) = "updateNumber(6)">
+            <h2>6</h2>
+          </div>
+          </ion-item>
+        </ion-col>
+        <ion-col class="ion-text-center" size="12">
+        <ion-item count_item lines="none">
+          <div count_no (click) = "updateNumber(7)">
+            <h2>7</h2>
+          </div>
+          <div count_no (click) = "updateNumber(8)">
+            <h2>8</h2>
+          </div>
+          <div count_no (click) = "updateNumber(9)">
+            <h2>9</h2>
+          </div>
+          </ion-item>
+        </ion-col>
+        <ion-col class="ion-text-center" size="12">
+        <ion-item count_item lines="none">
+          <div count_no (click) = "updateNumber('+')">
+            <ion-icon name="add-outline"></ion-icon>
+          </div>
+          <div count_no (click) = "updateNumber(0)">
+            <h2>0</h2>
+          </div>
+          <div count_no (click) = "updateNumber(-1)">
+            <ion-icon name="backspace-outline"></ion-icon>
+          </div>
+          </ion-item>
+        </ion-col>
+      </ion-row>
+      <ion-row>
+        <ion-col class="ion-text-center"  size="12">
+          <ion-button call_btn
+            shape="round"
+            (click)="callNewNumber()"
+            ><ion-icon name="call"></ion-icon></ion-button
+          >
+        </ion-col>
+        <!-- <ion-col size="6">
+          <ion-button
+            color="primary"
+            expand="full"
+            shape="round"
+            (click)="submitActivity()"
+            >Save</ion-button
+          >
+        </ion-col> -->
+      </ion-row>
+  </div>
+</div>

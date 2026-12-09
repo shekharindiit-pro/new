@@ -1,0 +1,61 @@
+<ion-header [translucent]="false" class="header-home" align-title="center">
+  <ion-toolbar lines="none">
+    <ion-buttons slot="start" class="bg-back" routerLink="/home">
+		<ion-icon name="chevron-back-outline"></ion-icon>
+	</ion-buttons>
+	<ion-title class="ttl-left">
+		Add Teammatres
+	</ion-title>
+	<ion-buttons slot="end" routerLink="/manage-profile2">
+		<img *ngIf="errors.indexOf(logged_in_user_data?.profile_pic)>=0" src="{{main_web_url}}assets/images/profile.jfif" class="user-im">
+		<img *ngIf="errors.indexOf(logged_in_user_data?.profile_pic)==-1" src="{{images_url}}/{{logged_in_user_data?.profile_pic}}" class="user-im">
+	</ion-buttons>
+   </ion-toolbar>
+</ion-header>
+
+<ion-content>
+	<div class="content-bordr" *ngIf="allimg?.length>0">
+		<div class="team-box" *ngFor="let teams of allimg;let indx= index">
+			<h4> {{teams.team_name}} </h4>
+			<div class="flex-users">
+				<ul class="list-ussr">
+					<li *ngFor="let imgs of teams.imgss"> 
+						<img *ngIf="errors.indexOf(imgs?.profile_pic)>=0" src="{{main_web_url}}assets/images/profile.jfif" class="user-im">
+						<img *ngIf="errors.indexOf(imgs?.profile_pic)==-1" src="{{images_url}}/{{imgs?.profile_pic}}" class="user-im">
+					 </li>
+				</ul>
+				<h5><span *ngIf="teams?.pending>0">{{teams.pending}}+</span> </h5>
+			</div>
+			<div class="btns-bottom">
+				<a href="javascript:void(0)" class="invit-btn" (click)="hideInvite(teams.id)"> Invite </a>
+			</div>
+		</div>
+	</div>
+	<div class="content-bordr" *ngIf="allimg?.length==0">		
+			<h4> No Team found! </h4>		
+	</div>
+	<!-- <div class="main-fixs">
+		<a href="javascript:void(0)" class="dail-btn" > <ion-icon name="add-outline"></ion-icon> Add Teammatres </a>
+	</div> -->
+</ion-content>
+<div class="add-activity-pop" *ngIf="hideMe">
+	<div class="box-act">
+		<h4> Enter Mail To Send Invitation: </h4>
+		<div class="form-activy">
+			<div class="forms-ss">
+				<!-- <label> Activity : </label> -->
+				<ion-input placeholder="example@email.com" class="bordr-in" [(ngModel)]="email"></ion-input>				
+			</div>
+			<span error *ngIf="errors.indexOf(email) >= 0 && is_submit == true">Please enter  email address</span>
+			<span error *ngIf="errors.indexOf(email) == -1 && is_submit == true && !reg_exp.test(email.toLowerCase())">Please enter valid email address</span>
+			<ion-row class="mn-5">
+				<ion-col size="6">
+					<ion-button color="medium" expand="full" shape="round" (click)="hide()">Cancel</ion-button>
+				</ion-col>
+				<ion-col size="6">
+					<ion-button color="primary" expand="full" shape="round" (click)="sendInvite()">Submit</ion-button>
+				</ion-col>
+			</ion-row>
+		</div>
+	</div>
+</div>

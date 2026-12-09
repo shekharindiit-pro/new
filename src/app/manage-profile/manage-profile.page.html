@@ -1,0 +1,73 @@
+<ion-header [translucent]="false" class="header-home" align-title="center">
+  <ion-toolbar lines="none">
+    <ion-buttons slot="start" class="bg-back">
+		<ion-icon name="chevron-back-outline"></ion-icon>
+	</ion-buttons>
+	<ion-title class="ttl-left">
+		Manage Profile
+	</ion-title>
+	<ion-buttons slot="end" class="bg-back logout">
+		<ion-icon name="log-out-outline"></ion-icon>
+	</ion-buttons>
+   </ion-toolbar>
+</ion-header>
+
+<ion-content>
+	<div class="content-bordr">
+		<div class="img-tops">
+			<img src="assets/images/user.jpg">
+			<h4> Patrick Baynes </h4>
+		</div>
+		<h4 class="ttl-with"> <span> Basic Information </span> </h4>
+		<div class="form-activy">
+			<div class="forms-ss">
+				<label> Title: </label>
+				<ion-input placeholder="" class="bordr-in" value="Pulvinar commodo amet "></ion-input>
+			</div>
+			<div class="forms-ss">
+				<label> Company:</label>
+				<ion-input placeholder="" class="bordr-in" value="Ligula gravida ligula"></ion-input>
+			</div>
+			<div class="forms-ss">
+				<label> Description:  </label>
+				<ion-textarea rows="6" class="bordr-in" value="Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry’s standard dummy text ever since the 1500s."></ion-textarea>
+			</div>
+		</div>
+		<div class="manage-checs">
+			<h4> Manage Email Notifications </h4>
+			<ion-list>
+				  <ion-item lines="none">
+					<ion-label>Lorem Ipsum is simply dummy text of the printing</ion-label>
+					<ion-checkbox color="primary" checked slot="start" mode="md"></ion-checkbox>
+				  </ion-item>
+				  <ion-item lines="none">
+					<ion-checkbox color="primary"  slot="start" mode="md"></ion-checkbox>
+					<ion-label>Pulvinar commodo amet </ion-label>
+				  </ion-item>
+				  <ion-item lines="none">
+					<ion-checkbox  color="primary" slot="start" mode="md"></ion-checkbox>
+					<ion-label>Pulvinar commodo amet </ion-label>
+				  </ion-item>
+				  <ion-item lines="none">
+					<ion-checkbox color="primary" slot="start" mode="md"></ion-checkbox>
+					<ion-label>Pulvinar commodo amet </ion-label>
+				  </ion-item>
+			</ion-list>
+			<div class="btn-mang">
+				<a href="javascript:void(0)" class="btn-mang"> Submit </a>
+			</div>
+		</div>
+		<div class="manage-checs">
+			<h4> Woodpecker Information </h4>
+			<div class="form-activy">
+				<div class="forms-ss">
+					<label> Api Key </label>
+					<ion-input placeholder="" class="bordr-in" value=""></ion-input>
+				</div>
+			</div>
+			<div class="btn-mang">
+				<a href="javascript:void(0)" class="btn-mang"> Connect </a>
+			</div>
+		</div>
+	</div>
+</ion-content>

@@ -1,0 +1,143 @@
+ion-content {
+	.top-part {
+		background: #034a75;
+		padding: 20px;
+		padding-bottom: 60px;
+		h4 {
+			font-size: 19px;
+			color: #fff;
+			font-weight: 600;
+			margin-bottom: 0px;
+			margin-top: 0px;
+		}
+		span.active-bag {
+			background: #0A517C;
+			font-size: 10px;
+			padding: 6px 20px;
+			border-radius: 50px;
+			margin-left: 6px;
+			vertical-align: middle;
+			padding-left: 27px;
+			position: relative;
+			color: #30C974;
+			&:after {
+				content: "";
+				position: absolute;
+				width: 8px;
+				height: 8px;
+				background: #30C974;
+				border-radius: 50%;
+				left: 15px;
+				top: 9px;
+			}
+		}
+		span.small-sed {
+			color: #fff;
+			font-size: 12px;
+			font-weight: 500;
+			letter-spacing: 0.3px;
+		}
+		p {
+			font-size: 10px;
+			color: #9ACDEB;
+		}
+	}
+	.bottom-box {
+		padding: 20px;
+		display: block;
+		padding-top: 0px;
+		margin-top: -40px;
+		z-index: 11;
+		position: relative;
+		ion-row {
+			margin: 0 -5px;
+		}
+		.cont-posi {
+			border-radius: 8px;
+			box-shadow: 0px 10px 35px rgb(0 0 0 / 10%);
+			text-align: center;
+			padding: 15px;
+			background: #fff;
+			h5 {
+				margin: 0px;
+				font-size: 10px;
+				color: #B9B9B9;
+				letter-spacing: 0.5px;
+			}
+			h3 {
+				color: #034A75;
+				font-size: 17px;
+				margin-bottom: 0px;
+				font-weight: 600;
+				margin-top: 12px;
+			}
+		}
+	}
+	.forms-fels {
+		margin: 10px 0;
+		.bord-inpt {
+			position: relative;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			border-bottom: 1px solid #F0F0F0;
+			height: 46px;
+			margin-bottom: 10px;
+			ion-input  {
+				font-size: 13px;
+				color: #777777;
+			}
+			span.icon-lss {
+				color: #034A75;
+				font-size: 18px;
+				width: 30px;
+				position: relative;
+				top: 2px;
+			}
+		}
+	}
+	.main-posit {
+		min-height: 100%;
+		position: relative;
+		padding-bottom: 75px;
+	}
+	.bottom-btns {
+		display: flex;
+		padding: 15px 20px;
+		align-items: center;
+		justify-content: space-between;
+		position: absolute;
+		bottom: 0;
+		left: 0;
+		right: 0;
+		.mark-att {
+			flex: 1;
+			background: #48C77E;
+			text-align: center;
+			font-size: 11px;
+			font-weight: 600;
+			color: #fff;
+			text-decoration: none;
+			height: 50px;
+			line-height: 50px;
+			border-radius: 50px;
+			box-shadow: 0px 15px 15px rgb(8 37 50 / 3%);
+			margin: 0 10px;
+		}
+		.take-act {
+			flex: 1;
+			background: #FF7171;
+			text-align: center;
+			font-size: 11px;
+			font-weight: 600;
+			color: #fff;
+			text-decoration: none;
+			height: 50px;
+			line-height: 50px;
+			border-radius: 50px;
+			box-shadow: 0px 15px 15px rgb(8 37 50 / 3%);
+			margin: 0 10px;
+		}
+		
+	}
+}

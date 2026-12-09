@@ -1,0 +1,191 @@
+ion-content {
+  .content-bordr {
+    position: relative;
+    padding: 20px;
+    border-top: 25px solid #034a75;
+    .team-box {
+      background: #f7f9fb;
+      border-radius: 10px;
+      padding: 15px;
+      h4 {
+        margin: 0px;
+        font-size: 16px;
+        color: #1c1c1c;
+        font-weight: 600;
+        position: relative;
+        padding-left: 15px;
+        &:before {
+          content: "";
+          position: absolute;
+          width: 10px;
+          height: 10px;
+          background: #034a75;
+          border-radius: 50%;
+          top: 5px;
+          left: 0;
+        }
+      }
+      .flex-users {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 15px;
+        ul.list-ussr {
+          padding: 0px;
+          margin: 0px;
+          list-style: none;
+          display: block;
+          padding-left: 10px;
+          li {
+            display: inline-block;
+            margin-left: -10px;
+            img {
+              width: 44px;
+              height: 44px;
+              border: 4px solid #fff;
+              border-radius: 50%;
+              object-fit: cover;
+              position: relative;
+              display: inline-block;
+              background: #eceff1;
+              object-fit: cover;
+            }
+          }
+        }
+        h5 {
+          margin: 0px;
+          font-size: 18px;
+          color: #034a75;
+          font-weight: 700;
+          padding-bottom: 7px;
+        }
+      }
+
+      .btns-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        margin-top: 10px;
+        .delet-btn {
+          height: 41px;
+          padding: 0px 30px;
+          color: #ff4a4a;
+          font-size: 12px;
+          text-decoration: none;
+          font-weight: 500;
+          line-height: 41px;
+          border-radius: 50px;
+          border: 1px solid #ff4a4a;
+        }
+        .invit-btn {
+          background: #034a75;
+          height: 41px;
+          padding: 0px 30px;
+          color: #fff;
+          font-size: 12px;
+          text-decoration: none;
+          font-weight: 500;
+          line-height: 41px;
+          border-radius: 50px;
+          margin-left: 12px;
+        }
+      }
+    }
+  }
+  .main-fixs {
+    position: fixed;
+    z-index: 11;
+    bottom: 30px;
+    padding: 0 40px;
+    left: 0;
+    right: 0;
+    .dail-btn {
+      background: #fff;
+      text-align: center;
+      margin: 0 auto;
+      font-size: 15px;
+      color: #034a75;
+      border: 1px solid #034a75;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 13px 0;
+      display: block;
+      border-radius: 50px;
+      ion-icon {
+        font-size: 17px;
+        vertical-align: middle;
+        position: relative;
+        top: -1px;
+      }
+    }
+  }
+}
+.add-activity-pop {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgb(0 0 0 / 70%);
+  z-index: 11;
+  padding: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  .box-act {
+    background: #fff;
+    width: 100%;
+    border: 1px solid #f2f2f2;
+    border-radius: 18px;
+    padding: 20px;
+    h4 {
+      margin: 0px;
+      font-size: 18px;
+      color: #1c1c1c;
+      font-weight: 700;
+    }
+  }
+  .form-activy {
+    padding-top: 10px;
+    .forms-ss {
+      margin-bottom: 10px;
+      label {
+        font-size: 12px;
+        color: #a8a8a8;
+      }
+      ion-input.bordr-in {
+        font-size: 14px;
+        border: 1px solid #ededed;
+        border-radius: 8px;
+        height: 50px;
+        color: black;
+        padding: 10px 20px !important;
+      }
+      ion-textarea.bordr-in {
+        font-size: 14px;
+        border: 1px solid #ededed;
+        border-radius: 8px;
+        padding: 10px 20px !important;
+      }
+      span.info-ms {
+        font-size: 11px;
+        color: #1c1c1c;
+        font-weight: 600;
+      }
+      ion-range {
+        padding: 0px;
+      }
+    }
+    .mb-0 {
+      margin-bottom: 0px !important;
+    }
+    ion-row.mn-5 {
+      margin: -5px;
+      ion-button {
+        height: 55px;
+        text-transform: capitalize;
+        font-size: 14px;
+      }
+    }
+  }
+}

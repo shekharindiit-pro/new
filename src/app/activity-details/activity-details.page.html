@@ -1,0 +1,118 @@
+<ion-header [translucent]="false" class="header-home" align-title="center">
+  <ion-toolbar lines="none">
+    <ion-buttons
+      slot="start"
+      class="bg-back"
+      href="javascript:void(0);"
+      routerLink="/home"
+    >
+      <ion-icon name="chevron-back-outline"></ion-icon>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="main-posit">
+    <div class="top-part">
+      <h4>
+        {{ruless?.title}}
+        <span class="active-bag" *ngIf="ruless?.woodpeck_rule == 1">
+          {{ prospect_info.status }}
+        </span>
+      </h4>
+      <p>{{ruless?.description}}</p>
+    </div>
+    <div class="bottom-box" *ngIf="ruless?.woodpeck_rule == 1">
+      <ion-row>
+        <ion-col size="6">
+          <div class="cont-posi">
+            <h5>Engagement Score</h5>
+            <h3>{{ ruless?.prospect_engagescore }}</h3>
+          </div>
+        </ion-col>
+        <ion-col size="6">
+          <div class="cont-posi">
+            <h5>Last Engagement</h5>
+            <h3>{{ ruless?.prospect_last_contacted }} days ago</h3>
+          </div>
+        </ion-col>
+      </ion-row>
+      <div class="forms-fels">
+        <div class="bord-inpt" *ngIf="prospect_info.address">
+          <span class="icon-lss">
+            <ion-icon name="location-outline"></ion-icon>
+          </span>
+          <ion-input
+            placeholder="Full Name"
+            value="{{prospect_info.address}}"
+            readonly
+          ></ion-input>
+        </div>
+        <div class="bord-inpt" *ngIf="prospect_info.email">
+          <span class="icon-lss">
+            <ion-icon name="mail-outline"></ion-icon>
+          </span>
+          <ion-input
+            placeholder="Enter Email address"
+            value="{{prospect_info.email}}"
+            readonly
+          ></ion-input>
+        </div>
+        <div class="bord-inpt" *ngIf="prospect_info.phone">
+          <span class="icon-lss"> <ion-icon name="call"></ion-icon> </span>
+          <ion-input
+            (click)="callDialer(prospect_info.phone,prospect_info)"
+            placeholder="Enter Phone Number"
+            value="{{prospect_info.phone}}"
+            readonly
+          ></ion-input>
+        </div>
+        <div class="bord-inpt" *ngIf="prospect_info.website">
+          <span class="icon-lss">
+            <ion-icon name="globe-outline"></ion-icon>
+          </span>
+          <ion-input
+            placeholder="Enter Website"
+            value="{{prospect_info.website}}"
+            readonly
+          ></ion-input>
+        </div>
+      </div>
+    </div>
+    <div class="bottom-btns">
+      <a
+        href="javascript:void(0)"
+        class="mark-att"
+        (click)="completeActivity(ruless?.rule_id)"
+        *ngIf="completed==0"
+      >
+        Mark Completed
+      </a>
+      <a
+        href="javascript:void(0)"
+        class="take-act"
+        *ngIf="opportunity_added == 0"
+        (click)="addRemoveFav()"
+      >
+        <ion-icon name="add-circle"></ion-icon>
+        Create Opportunity
+      </a>
+      <a
+        href="javascript:void(0)"
+        *ngIf="opportunity_added == 1"
+        class="take-act"
+        (click)="addRemoveFav()"
+      >
+        <ion-icon name="close-circle"></ion-icon>
+        Remove Opportunity
+      </a>
+      <!-- <a
+        href="javascript:void(0)"
+        class="take-act"
+        (click)="action(ruless?.url)"
+      >
+        Take Action
+      </a> -->
+    </div>
+  </div>
+</ion-content>

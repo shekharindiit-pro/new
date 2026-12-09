@@ -1,0 +1,330 @@
+ion-menu ion-content {
+  --background: var(--ion-item-background, var(--ion-background-color, #fff));
+}
+
+ion-menu.md ion-content {
+  --padding-start: 8px;
+  --padding-end: 8px;
+  --padding-top: 20px;
+  --padding-bottom: 20px;
+}
+
+ion-menu.md ion-list {
+  padding: 20px 0;
+}
+
+ion-menu.md ion-note {
+  margin-bottom: 30px;
+}
+
+ion-menu.md ion-list-header,
+ion-menu.md ion-note {
+  padding-left: 10px;
+}
+
+ion-menu.md ion-list#inbox-list {
+  border-bottom: 1px solid var(--ion-color-step-150, #d7d8da);
+}
+
+ion-menu.md ion-list#inbox-list ion-list-header {
+  font-size: 22px;
+  font-weight: 600;
+
+  min-height: 20px;
+}
+
+ion-menu.md ion-list#labels-list ion-list-header {
+  font-size: 16px;
+
+  margin-bottom: 18px;
+
+  color: #757575;
+
+  min-height: 26px;
+}
+
+ion-menu.md ion-item {
+  --padding-start: 10px;
+  --padding-end: 10px;
+  border-radius: 4px;
+}
+
+ion-menu.md ion-item.selected {
+  --background: rgba(var(--ion-color-primary-rgb), 0.14);
+}
+
+ion-menu.md ion-item.selected ion-icon {
+  color: var(--ion-color-primary);
+}
+
+ion-menu.md ion-item ion-icon {
+  color: #616e7e;
+}
+
+ion-menu.md ion-item ion-label {
+  font-weight: 500;
+}
+
+ion-menu.ios ion-content {
+  --padding-bottom: 20px;
+  --padding-top: 15px;
+}
+
+ion-menu.ios ion-list {
+  padding: 20px 0 0 0;
+}
+
+ion-menu.ios ion-note {
+  line-height: 24px;
+  margin-bottom: 20px;
+}
+
+ion-menu.ios ion-item {
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --min-height: 50px;
+}
+
+ion-menu.ios ion-item.selected ion-icon {
+  color: var(--ion-color-primary);
+}
+
+ion-menu.ios ion-item ion-icon {
+  font-size: 24px;
+  color: #73849a;
+}
+
+ion-menu.ios ion-list#labels-list ion-list-header {
+  margin-bottom: 8px;
+}
+
+ion-menu.ios ion-list-header,
+ion-menu.ios ion-note {
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+ion-menu.ios ion-note {
+  margin-bottom: 8px;
+}
+
+ion-note {
+  display: inline-block;
+  font-size: 16px;
+
+  color: var(--ion-color-medium-shade);
+}
+
+ion-item.selected {
+  --color: var(--ion-color-primary);
+}
+
+.ios{
+    ion-content.bg-blue 
+    {
+        .back-btn{
+            top:46px
+        }
+    }
+}
+
+ion-content.bg-blue {
+    background: #065686 !important;
+    --background: #065686 !important;
+	.top-hedr {
+		text-align: center;
+		padding: 30px 0;
+		img {
+			width: 126px;
+		}
+	}
+	.back-btn {
+		width: 35px;
+		height: 35px;
+		background: rgb(247 248 249 / 12%);
+		text-align: center;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: 10px;
+		font-size: 20px;
+		color: #fff;
+		position: absolute;
+		top: 31px;
+		left: 16px;
+	}
+	.scor {
+		display: block;
+		text-align: center;
+		.tootl-soc {
+			font-size: 14px;
+			color: #fff;
+			text-decoration: none;
+			font-weight: 600;
+			text-transform: uppercase;
+			background: #09507B;
+			display: inline-block;
+			padding: 15px 25px;
+			border-radius: 50px;
+			height: 50px;
+			width: 200px;
+			text-align: left;
+			position: relative;
+			span.reff {
+				width: 30px;
+				height: 30px;
+				background: rgb(255 255 255 / 11%);
+				position: absolute;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				border-radius: 50%;
+				top: 10px;
+				right: 10px;
+				font-size: 18px;
+			}
+		}
+	}
+	.btn-cents {
+		padding: 30px;
+		padding-top:0;
+		position: relative;
+		padding-bottom:70px;
+		.add-teams {
+			background: #fff;
+			display: block;
+			text-align: center;
+			padding: 15px;
+			border-radius: 50px;
+			font-size: 14px;
+			text-decoration: none;
+			font-weight: 600;
+			color: #034A75;
+			ion-icon  {
+				font-size: 18px;
+				vertical-align: sub;
+			}
+		}
+	}
+	.cont-collps {
+		display: block;
+		margin-top: 20px;
+		.coll-strt {
+			.btn-mais {
+				display: block;
+				padding: 16px 20px;
+				background: #156595;
+				color: #fff;
+				font-size: 14px;
+				border-radius: 8px;
+				text-decoration: none;
+				font-weight: 500;
+				position: relative;
+				z-index: 1;
+				span {
+					font-size: 12px;
+					color: #6AA0C1;
+					margin-left: 3px;
+				}
+				ion-icon {
+					float: right;
+					font-size: 19px;
+				}
+			}
+			.cont-box-dr {
+				background: #09507B;
+				padding: 15px;
+				margin-top: -5px;
+				position: relative;
+				border-radius: 10px;
+				overflow: hidden;
+				padding-bottom: 45px;
+				ul.list-uss {
+					padding: 0px;
+					margin: 0px;
+					display: block;
+					list-style: none;
+					li {
+						display: block;
+						font-size: 12px;
+						color: #fff;
+						font-weight: 400;
+						padding: 10px 0;
+						border-bottom: 1px solid #156595;
+						img {
+							width: 26px;
+							height: 26px;
+							background: #156595;
+							border-radius: 50%;
+							object-fit: cover;
+							padding: 2px;
+							vertical-align: middle;
+							margin-right: 4px;
+						}
+						&:last-child {
+							border-bottom: 0px;
+						}
+						[score_badge] {
+						    float: right;
+						    background: #fff;
+						    color: var(--ion-color-primary);
+						    font-size: 12px;
+						    --padding-start: 5px;
+						    --padding-end: 5px;
+						    --padding-top: 4px;
+						    --padding-bottom: 4px;
+						}						
+					}
+				}
+				.see-more {
+					background: #07486E;
+					color: #fff;
+					position: absolute;
+					left: 0;
+					right: 0;
+					bottom: 0;
+					text-align: center;
+					text-decoration: none;
+					font-size: 12px;
+					font-weight: 500;
+					padding: 10px;
+					letter-spacing: 0.5px;
+				}
+			}
+		}
+	}
+}
+.coll-strt {
+    margin-bottom: 20px;
+}
+.dail-btn {
+		position: fixed;
+		z-index: 11;
+		bottom: 20px;
+		left: 0;
+		right: 0;
+		background: #48C77E;
+		width: 146px;
+		text-align: center;
+		margin: 0 auto;
+		font-size: 14px;
+		color: #fff;
+		text-decoration: none;
+		font-weight: 600;
+		padding: 13px 0;
+		border-radius: 50px;
+		box-shadow: 0px 15px 15px rgb(8 37 50 / 3%);
+		ion-icon {
+			font-size: 18px;
+			vertical-align: middle;
+			margin-right: 3px;
+		}
+	}
+.left-panel-leader{
+	display: inline-block;
+}
+
+.coll-strt.coll-strt1 {
+    margin-top: 20px;
+}
+

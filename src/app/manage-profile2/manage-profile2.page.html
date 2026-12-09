@@ -1,0 +1,162 @@
+<ion-header [translucent]="false" class="header-home" align-title="center">
+  <ion-toolbar lines="none">
+    <ion-buttons
+      slot="start"
+      class="bg-back"
+      href="javascript:void(0);"
+      routerLink="/home"
+    >
+      <ion-icon name="chevron-back-outline"></ion-icon>
+    </ion-buttons>
+    <ion-title class="ttl-left"> Manage Profile </ion-title>
+    <ion-buttons slot="end" class="bg-back logout" (click)="logout()">
+      <ion-icon name="log-out-outline"></ion-icon>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="content-bordr">
+    <div class="img-tops">
+      <img
+        *ngIf="errors.indexOf(logged_in_user_data?.profile_pic)>=0"
+        src="{{main_web_url}}assets/images/profile.jfif"
+      />
+      <img
+        *ngIf="errors.indexOf(logged_in_user_data?.profile_pic)==-1"
+        src="{{images_url}}/{{logged_in_user_data?.profile_pic}}"
+      />
+      <h4>
+        {{logged_in_user_data?.first_name}} {{logged_in_user_data?.last_name}}
+      </h4>
+      <a
+        href="javascript:void(0);"
+        class="edit-pe"
+        routerLink="/profile-settings"
+      >
+        Edit
+      </a>
+    </div>
+    <h4 class="ttl-with"><span> Basic Information </span></h4>
+    <div class="form-activy">
+      <div class="forms-ss">
+        <label> Title: </label>
+        <ion-input
+          placeholder=""
+          class="bordr-in"
+          value="{{logged_in_user_data?.profile_title}}"
+          readonly
+        ></ion-input>
+      </div>
+      <div class="forms-ss">
+        <label> Company:</label>
+        <ion-input
+          placeholder=""
+          class="bordr-in"
+          value="{{logged_in_user_data?.company}}"
+          readonly
+        ></ion-input>
+      </div>
+      <div class="forms-ss">
+        <label> Description: </label>
+        <ion-textarea
+          readonly
+          rows="6"
+          class="bordr-in"
+          value="{{logged_in_user_data?.profile_description}}"
+        ></ion-textarea>
+      </div>
+    </div>
+    <div class="manage-checs">
+      <h4>Manage Email Notifications</h4>
+      <ion-list>
+        <ion-list>
+          <ion-item *ngFor="let item of checkBoxList" lines="none">
+            <ion-label>{{item.label}}</ion-label>
+            <ion-checkbox
+              slot="start"
+              mode="md"
+              [(ngModel)]="item.isChecked"
+              (ionChange)="checkEvent()"
+            ></ion-checkbox>
+          </ion-item>
+          <ion-item lines="none">
+            <ion-label>No alerts</ion-label>
+            <ion-checkbox
+              slot="start"
+              mode="md"
+              [(ngModel)]="isCheckedNoNoti"
+              (ionChange)="checkEventNoti()"
+            ></ion-checkbox>
+          </ion-item>
+        </ion-list>
+      </ion-list>
+      <div class="btn-mang">
+        <a
+          href="javascript:void(0)"
+          class="btn-mang"
+          (click)="save_notification_info()"
+        >
+          Submit
+        </a>
+      </div>
+    </div>
+    <div class="manage-checs">
+      <h4>Woodpecker Information</h4>
+      <!-- <div class="form-btm refresh_wood_key_div" *ngIf="display_refresh_btn == true">
+             <p class="badgebox">Not seeing your dashboard update? <a href="javascript:void(0);" class="refresh_woodpecker_button" (click)="refreshApiKey()">Click here</a> to refresh your API Key.</p>
+       </div> -->
+      <span *ngIf="isEmpty(woodpeckeraddedkey)">
+        <div class="form-activy">
+          <div class="forms-ss">
+            <label> Api Key </label>
+            <ion-input
+              placeholder=""
+              class="bordr-in"
+              value=""
+              [(ngModel)]="woodpeckerApiKey"
+            ></ion-input>
+          </div>
+        </div>
+        <span
+          error
+
+          *ngIf="errors.indexOf(woodpeckerApiKey) >= 0 && is_submit == true"
+          >Please enter API key</span
+        >
+        <div class="btn-mang">
+          <a
+            href="javascript:void(0)"
+            class="btn-mang"
+            (click)="connect_woodpecker()"
+          >
+            Connect
+          </a>
+        </div>
+      </span>
+      <span *ngIf="!isEmpty(woodpeckeraddedkey)">
+        <div class="form-activy">
+          <div class="forms-ss">
+            <label> Api Key Added</label>
+          </div>
+        </div>
+      </span>
+    </div>
+
+    <ion-text class="deltext" (click)="hide()">Delete My Account</ion-text>
+  </div>
+
+</ion-content>
+
+
+<div call_popup *ngIf="hideMe">
+  <div class="call_box">
+      <ion-button close_call (click)="hide()"><ion-icon name="close"></ion-icon></ion-button>
+      <h2>You're about to delete your account</h2>
+      <p>All of your PeopleLinx data(Including prospect notes and call history) will be permanently deleted.  </p>
+      <div class="footbtn">
+         <ion-label (click)="hide()">Cancel</ion-label>
+        <ion-button class="delbtn" (click)="deleteUser()">Delete</ion-button>
+      </div>
+  </div>
+</div>

@@ -1,0 +1,114 @@
+<ion-header [translucent]="false" class="header-home" align-title="center">
+  <ion-toolbar lines="none">
+    <!-- <ion-buttons slot="start" class="bg-back" href="javascript:void(0);" routerLink="/prospect-profile/{{prospect_id}}"> -->
+    <ion-buttons
+      slot="start"
+      class="bg-back"
+      href="javascript:void(0);"
+      (click)="gotoBack()"
+    >
+      <!-- <ion-back-button
+        ><ion-icon name="chevron-back-outline"></ion-icon
+      ></ion-back-button> -->
+      <ion-icon name="chevron-back-outline"></ion-icon>
+    </ion-buttons>
+    <ion-title class="ttl-center"> Edit Prospect Details </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="content-bordr">
+    <h4 class="ttl-with"><span> Basic Information </span></h4>
+    <div class="form-activy">
+      <div class="forms-ss">
+        <label>Email</label>
+        <ion-input class="bordr-in" [(ngModel)]="email" readonly></ion-input>
+      </div>
+
+      <div class="forms-ss">
+        <label>First Name</label>
+        <ion-input class="bordr-in" [(ngModel)]="first_name"></ion-input>
+      </div>
+
+      <div class="forms-ss">
+        <label>Last Name</label>
+        <ion-input class="bordr-in" [(ngModel)]="last_name"></ion-input>
+      </div>
+
+      <div class="forms-ss">
+        <label>Company</label>
+        <ion-input class="bordr-in" [(ngModel)]="company"></ion-input>
+      </div>
+
+      <div class="forms-ss">
+        <label>Industry</label>
+        <ion-input class="bordr-in" [(ngModel)]="industry"></ion-input>
+      </div>
+
+      <div class="forms-ss">
+        <label>Website</label>
+        <ion-input class="bordr-in" [(ngModel)]="website"></ion-input>
+      </div>
+
+      <div class="forms-ss">
+        <label>linkedin Url</label>
+        <ion-input class="bordr-in" [(ngModel)]="linkedin_url"></ion-input>
+      </div>
+
+      <div class="forms-ss">
+        <label>Title</label>
+        <ion-input class="bordr-in" [(ngModel)]="title"></ion-input>
+      </div>
+
+      <div class="forms-ss">
+        <label>Phone</label>
+        <ion-input class="bordr-in" [(ngModel)]="phone"></ion-input>
+      </div>
+
+      <div class="forms-ss">
+        <label>Address</label>
+        <ion-input class="bordr-in" [(ngModel)]="address"></ion-input>
+      </div>
+
+      <div class="forms-ss">
+        <label>City</label>
+        <ion-input class="bordr-in" [(ngModel)]="city"></ion-input>
+      </div>
+
+      <div class="forms-ss">
+        <label>State</label>
+        <ion-input class="bordr-in" [(ngModel)]="state"></ion-input>
+      </div>
+
+      <div class="forms-ss">
+        <label>Country</label>
+        <ion-input class="bordr-in" [(ngModel)]="country"></ion-input>
+      </div>
+
+      <div class="forms-ss">
+        <label>Office Contact</label>
+        <ion-input class="bordr-in" [(ngModel)]="office_no"></ion-input>
+      </div>
+
+      <div class="forms-ss">
+        <label>Prospect Notes</label>
+        <ion-textarea
+          class="bordr-in"
+          rows="4"
+          wrap="off"
+          [(ngModel)]="notes"
+        ></ion-textarea>
+      </div>
+
+      <div class="forms-ss mt15">
+        <ion-button
+          color="primary"
+          expand="full"
+          shape="round"
+          (click)="updateProspects()"
+          >Update</ion-button
+        >
+      </div>
+    </div>
+  </div>
+</ion-content>

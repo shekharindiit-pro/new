@@ -1,0 +1,121 @@
+.heading-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: var(--ion-color-primary);
+  color: white;
+  #dismiss-div {
+    position: absolute;
+    left: 15px;
+    top: 15px;
+    font-size: 15px;
+    width: 25px;
+    padding: 0px 5px;
+    text-align: center;
+    background-color: red;
+    border-radius: 100px;
+    height: 25px;
+  }
+  #dismiss-div:active {
+    opacity: 0.5;
+  }
+  p {
+    font-size: 16px;
+    margin-bottom: 10px;
+  }
+  #border-bottom {
+    height: 2px;
+    background: white;
+    width: 60%;
+    margin-top: 10px;
+  }
+}
+
+//The Grids
+.day-of-week,
+.date-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-row-gap: 10px;
+  grid-column-gap: 1px;
+  align-items: center;
+}
+.sizeOf-div {
+  height: 30px;
+  text-align: center;
+}
+.heading-month-year {
+  margin-left: 5%;
+  font-size: 16px;
+  font-weight: 500;
+  color: #30357a;
+}
+
+.span-day {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #36485b;
+}
+
+//Filters
+.grid-filter-btns {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  grid-template-columns: repeat(3, 1fr);
+  width: 100%;
+  margin: 0px auto;
+  grid-column-gap: 10px;
+  grid-row-gap: 20px;
+  padding: 20px;
+  background-color: var(--ion-color-primary);
+}
+.span-filter {
+  margin: 0px;
+  padding: 7px;
+  height: auto;
+  color: white;
+  border-radius: 15px;
+  font-size: 0.8em;
+  text-align: center;
+}
+.selected-filter {
+  background: white;
+  color: var(--ion-color-primary);
+}
+
+@media (max-width: 320px) {
+  .span-filter {
+    font-size: 3.5vw;
+  }
+}
+
+ion-button {
+  margin: 0;
+}
+
+//############## date-selection css #################//
+.selection-start {
+  background-color: var(--ion-color-primary);
+  color: white;
+  border-top-left-radius: 25px;
+  border-bottom-left-radius: 25px;
+}
+
+.selection-end {
+  background-color: var(--ion-color-primary);
+  color: white;
+  border-top-right-radius: 25px;
+  border-bottom-right-radius: 25px;
+}
+
+.same-date {
+  border-radius: 25%;
+}
+
+.in-range {
+  font-weight: bold;
+  background-color: #e9eaea;
+}

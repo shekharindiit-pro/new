@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "1091195756745",
+    "project_id": "nerdwise-app",
+    "storage_bucket": "nerdwise-app.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1091195756745:android:3a8253ee394fd7de912d18",
+        "android_client_info": {
+          "package_name": "com.peoplelinx.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1091195756745-j5vkgbfptgc8lj7ccpkb0uv7aed0ed51.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBXDONqdeGDKBJJeitvvvpsio0Hmyho0oM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1091195756745-j5vkgbfptgc8lj7ccpkb0uv7aed0ed51.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "1091195756745-mu7r96e6js7p90j8a68pm28mpups14j3.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.peoplelinx.app"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

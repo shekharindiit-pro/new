@@ -1,0 +1,74 @@
+<!--ion-header>
+  
+</ion-header-->
+
+<ion-content>
+  <div class="login-con">
+<!--div class="back-bt">
+        <a href="javascript:void(0)" class="back-b" routerLink="/before-login"
+          ><ion-icon name="chevron-back-outline"></ion-icon>
+        </a>
+      </div-->
+<ion-slides pager="false" [options]="slideOpts2" #mySlides>
+						<ion-slide>
+							<ion-card>
+								<div imgsec>
+									<img src="assets/images/bro.png" alt="" />
+								</div>	
+								<ion-card-header>
+									<ion-item lines="none" detail="false">
+										
+											<p>Connect your Woodpecker account or upload a CSV through our web application.</p>
+											
+										
+									
+									</ion-item>
+									<ion-item lines="none" detail="false">
+										
+											
+											<p class="sec-para">PeopleLinx will score your prospects and provide alerts and workflows for targeted follow-through.
+											</p>
+										
+									
+									</ion-item>
+									 <div class="bottom-btns">
+						          <ion-button color="primary" expand="full" shape="round" (click)="nextScreen()"
+						            >Next</ion-button
+						          >
+       								 </div>
+								</ion-card-header>
+							</ion-card>
+						</ion-slide>
+						<ion-slide>
+							<ion-card>
+								<div imgsec>
+									<img src="assets/images/LinkedIn.png" alt="" />
+								</div>	
+								<ion-card-header>
+						<!-- 			<ion-item lines="none" detail="false">
+										
+											<p>Click to engage</p>
+											
+										
+									
+									</ion-item> -->
+									<ion-item lines="none" detail="false">
+										
+											
+											<p class="sec-para"><!-- Click to  -->Engage qualified prospects via phone calls and LinkedIn 
+
+</p>
+										
+									
+									</ion-item>
+									 <div class="bottom-btns seconds-bt">
+								          <ion-button color="primary" expand="full" shape="round"
+								            (click)="goToHome()">1 click to engage</ion-button
+								          >
+        </div>
+								</ion-card-header>
+							</ion-card>
+						</ion-slide>
+					</ion-slides>
+</div>					
+</ion-content>

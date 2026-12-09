@@ -1,0 +1,156 @@
+<ion-header [translucent]="false" class="header-home" align-title="center">
+  <ion-toolbar lines="none">
+    <ion-buttons slot="start">
+		<ion-menu-button> <img src="assets/images/menu.png" class="icn-menu"> </ion-menu-button>
+    </ion-buttons>
+	<ion-title>
+		<img src="assets/images/logo.png" class="center-logo">
+	</ion-title>
+	<ion-buttons slot="end">
+		<ion-icon name="notifications"></ion-icon>
+		<span class="actve-badge"></span>
+	</ion-buttons>
+	<ion-buttons slot="end">
+		<img src="assets/images/user.jpg" class="user-im">
+	</ion-buttons>
+   </ion-toolbar>
+</ion-header>
+
+<ion-content bg-blue>
+	<div class="cont-home">
+		<ion-row class="neg-5">
+			<ion-col size="6">
+				<div class="bord-stats">
+					<h5> Total Projects </h5>
+					<p> All Time </p>
+					<h3> 13 </h3>
+				</div>
+			</ion-col>
+			<ion-col size="6">
+				<div class="bord-stats">
+					<h5> Prospects Reach </h5>
+					<p> Last 30 Days </p>
+					<h3> 0 </h3>
+				</div>
+			</ion-col>
+			<ion-col size="6">
+				<div class="bord-stats">
+					<h5> Lead Surfaced  </h5>
+					<p> Last 7 Days </p>
+					<h3> 0 </h3>
+				</div>
+			</ion-col>
+			<ion-col size="6">
+				<div class="bord-stats">
+					<h5> Activities Completed  </h5>
+					<p> All Activities </p>
+					<h3> 32 </h3>
+				</div>
+			</ion-col>
+		</ion-row>
+		<div class="cont-welcome">
+			<h4> Welcome, Patrick! </h4>
+			<div class="cont-lst">
+				<p> You’ve already created your first team and can begin adding teammates and activities. </p>
+				<a href="javascript:void(0)" class="add-team"> Add Teammates </a>
+				<a href="javascript:void(0)" class="close-welc"> <ion-icon name="close-outline"></ion-icon></a>
+				
+			</div>
+		</div>
+		<div class="activ-slidr">
+			<div class="acti-ttl">	
+				<h4> Activites </h4>
+				<div class="icon-sort">
+					<img src="assets/images/sort.png" class="img-sort">
+					<ion-select interface="popover" value="nes" >
+						<ion-select-option value="nes">Sort By</ion-select-option>
+						<ion-select-option value="n64">Name A to Z</ion-select-option>
+						<ion-select-option value="ps">Name Z to A</ion-select-option>
+						<ion-select-option value="genesis">Date Joined</ion-select-option>
+					</ion-select>
+				</div>
+			</div>
+			<ion-slides pager="false" [options]="slideOptions">
+				<ion-slide>
+					<div class="layers-main">
+						<span class="border-bef"></span>
+						<div class="cont-sliss">
+							<h3> Turn On Lead Surfacing </h3>
+							<p> Connect your Woodpecker account to surface leads from the top most engaged prospects within the activity feed. You’ll need to your Woodpecker API Key within Woodpecker Settings > Marketplace > API. </p>
+							<div class="bottom-btns">
+								<a href="javascript:void(0)" class="mark-att"> Mark Completed </a>
+								<a href="javascript:void(0)" class="take-act"> Take Action </a>
+							</div>
+						</div>
+					</div>
+				</ion-slide>
+				<ion-slide>
+					<div class="layers-main">
+						<span class="border-bef"></span>
+						<div class="cont-sliss">
+							<h3> Turn On Lead Surfacing </h3>
+							<p> Connect your Woodpecker account to surface leads from the top most engaged prospects within the activity feed. You’ll need to your Woodpecker API Key within Woodpecker Settings > Marketplace > API. </p>
+							<div class="bottom-btns">
+								<a href="javascript:void(0)" class="mark-att"> Mark Completed </a>
+								<a href="javascript:void(0)" class="take-act"> Take Action </a>
+							</div>
+						</div>
+					</div>
+				</ion-slide>
+				<ion-slide>
+					<div class="layers-main">
+						<span class="border-bef"></span>
+						<div class="cont-sliss">
+							<h3> Turn On Lead Surfacing </h3>
+							<p> Connect your Woodpecker account to surface leads from the top most engaged prospects within the activity feed. You’ll need to your Woodpecker API Key within Woodpecker Settings > Marketplace > API. </p>
+							<div class="bottom-btns">
+								<a href="javascript:void(0)" class="mark-att"> Mark Completed </a>
+								<a href="javascript:void(0)" class="take-act"> Take Action </a>
+							</div>
+						</div>
+					</div>
+				</ion-slide>
+			</ion-slides>
+		</div>
+		<div class="bottom-btns padd-as">
+			<a href="javascript:void(0);" class="add-activy" (click)="hide()"> <ion-icon name="add-outline"></ion-icon> Add New Activity </a>
+		</div>
+	</div>
+</ion-content>
+<div class="add-activity-pop" *ngIf="hideMe">
+	<div class="box-act">
+		<h4> Add Activity </h4>
+		<div class="form-activy">
+			<div class="forms-ss">
+				<label> Activity : </label>
+				<ion-input placeholder="" class="bordr-in"></ion-input>
+			</div>
+			<div class="forms-ss">
+				<label> Details : </label>
+				<ion-textarea rows="4" class="bordr-in"></ion-textarea>
+			</div>
+			<div class="forms-ss mb-0">
+				<label> Points Value : </label>
+				<ion-range min="0" max="200" value="80" pin color="tertiary" mode="md">
+				</ion-range>
+			</div>
+			<div class="forms-ss">
+				<label> Custom URL : </label>
+				<ion-input placeholder="" class="bordr-in"></ion-input>
+			</div>
+			<div class="forms-ss">
+				<label> Reset: </label>
+				<ion-input placeholder="" class="bordr-in"></ion-input>
+				<span class="info-ms"> Days After completion </span>
+			</div>
+			<ion-row class="mn-5">
+				<ion-col size="6">
+					<ion-button color="medium" expand="full" shape="round" (click)="hide()">Cancel</ion-button>
+				</ion-col>
+				<ion-col size="6">
+					<ion-button color="primary" expand="full" shape="round">Save</ion-button>
+				</ion-col>
+			</ion-row>
+		</div>
+	</div>
+</div>

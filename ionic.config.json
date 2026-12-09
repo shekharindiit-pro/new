@@ -1,0 +1,10 @@
+{
+  "name": "nerdwise",
+  "integrations": {
+    "cordova": {},
+    "capacitor": {
+      "enabled": false
+    }
+  },
+  "type": "angular"
+}

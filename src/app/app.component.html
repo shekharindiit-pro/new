@@ -1,0 +1,125 @@
+<ion-app>
+  <!-- <ion-split-pane contentId="main-content">
+    <ion-menu contentId="main-content" type="overlay" *ngIf="is_logged_in == 1"> -->
+      <ion-content class="bg-blue">
+       <!--  <div class="top-hedr">
+          <img src="assets/images/logo.png" />
+          <ion-menu-button class="back-btn">
+            <ion-icon name="chevron-back-outline"></ion-icon>
+          </ion-menu-button>
+        </div> -->
+
+      <!--   <div class="scor">
+          <a href="javascript:void(0)" class="tootl-soc">
+            Scores {{ score }} / 100
+            <span class="reff">
+              <ion-icon name="sync-outline" (click)="refreshScore()"></ion-icon>
+            </span>
+          </a>
+        </div> -->
+       <!--  <div class="btn-cents">
+          
+         
+          <div class="cont-collps">
+            <div class="coll-strt" *ngFor="let item of teams">
+              <a href="javascript:void(0);" (click)="hide()" class="btn-mais"
+                ><div class="left-panel-leader" *ngIf="logged_in_user_id == item.user_id"
+                  >Leaderboard</div
+                ><div class="left-panel-leader" *ngIf="logged_in_user_id != item.user_id">{{
+                  item.team_name
+                }}</div>
+                <span> {{ item.icount }} </span>
+                <ion-icon name="caret-down-outline"></ion-icon>
+              </a>
+              <div class="cont-box-dr" *ngIf="hideMe">
+                <ul class="list-uss" *ngIf="item.imgss?.length > 0">
+                  <li *ngFor="let member of item.imgss">
+                    <img
+                      *ngIf="
+                        errors.indexOf(member?.profile_pic) >= 0 ||
+                        member.is_profile_checked == 0
+                      "
+                      src="{{ main_web_url }}assets/images/profile.jfif"
+                    />
+                    <img
+                      src="{{ images_url }}/{{ member?.profile_pic }}"
+                      *ngIf="
+                        member.is_profile_checked == 1 &&
+                        errors.indexOf(member?.profile_pic) == -1
+                      "
+                    />
+                    {{ member.first_name }} {{ member.last_name }} <ion-badge score_badge>{{ member.score }}</ion-badge>
+                  </li>
+                </ul>
+                <ul class="list-uss" *ngIf="item.imgss?.length == 0">
+                  <li>No Members.</li>
+                </ul>
+
+                <a
+                  href="javascript:void(0)"
+                  class="see-more"
+                  *ngIf="item.icount > 5"
+                  >See More
+                </a>
+              </div>
+            </div>
+            <div class="coll-strt">
+              <a href="javascript:void(0);" (click)="hide2()" class="btn-mais"
+                >Favorites <span> {{ fav_pros_count }} </span>
+                <ion-icon name="caret-down-outline"></ion-icon>
+              </a>
+              <ion-menu-toggle auto-hide="true">
+                <div class="cont-box-dr" *ngIf="hideMe2">
+                  <ul class="list-uss" *ngIf="fav_pros?.length > 0">
+                    <li
+                      [routerLink]="member['pros_prof_url']"
+                      *ngFor="let member of fav_pros"
+                    >
+                      <img src="{{ main_web_url }}assets/images/profile.jfif" />
+                      <span
+                        *ngIf="
+                          errors.indexOf(member['first_name']) == -1 ||
+                          errors.indexOf(member['last_name']) == -1
+                        "
+                        >{{ member['first_name'] }} {{ member['last_name'] }}</span
+                      >
+                      <span
+                        *ngIf="
+                          errors.indexOf(member['first_name']) >= 0 &&
+                          errors.indexOf(member['last_name']) >= 0
+                        "
+                        >{{ member['prospect_email'] }}</span
+                      >
+                    </li>
+                  </ul>
+                  <ul class="list-uss" *ngIf="fav_pros?.length == 0">
+                    <li>No Favorites.</li>
+                  </ul>
+
+                  <a
+                    href="javascript:void(0)"
+                    class="see-more"
+                    (click)="moreFavProspects()"
+                    *ngIf="fav_pros_count > 5"
+                    >See More
+                  </a>
+                </div>
+              </ion-menu-toggle>
+            </div>
+            <div class="coll-strt coll-strt1">
+             
+               <a
+                  href="javascript:void(0)"
+                  class="add-teams"
+                  (click)="goTo('https://peoplelinx.typeform.com/to/E3kQunzo')"
+                  ><ion-icon name="list-outline"></ion-icon>  Order a Prospect List
+                </a>
+
+            </div>
+          </div>
+        </div> -->
+      </ion-content>
+    <!-- </ion-menu> -->
+    <ion-router-outlet id="main-content"></ion-router-outlet>
+  <!-- </ion-split-pane> -->
+</ion-app>

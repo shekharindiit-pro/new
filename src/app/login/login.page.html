@@ -1,0 +1,170 @@
+<!--ion-header>
+  <ion-toolbar>
+    <ion-title>login</ion-title>
+  </ion-toolbar>
+</ion-header-->
+
+<ion-content>
+  <div class="login-con">
+    <div class="top-all">
+      <div class="back-bt">
+        <a href="javascript:void(0)" class="back-b" routerLink="/before-login"
+          ><ion-icon name="chevron-back-outline"></ion-icon>
+        </a>
+      </div>
+      <div class="desc">
+        <span> Welcome </span>
+        <h3>Sign In</h3>
+        <p>Continue to create a PeopleLinx account</p>
+      </div>
+      <div class="form-logn">
+        <div class="icon-input">
+          <ion-input
+            placeholder="Email Address here..."
+            [(ngModel)]="email"
+          ></ion-input>
+          <span class="icos"> <ion-icon name="mail-outline"></ion-icon> </span>
+        </div>
+        <span error *ngIf="errors.indexOf(email) >= 0 && is_submit == true"
+          >Please enter email address</span
+        >
+        <span
+          error
+          *ngIf="errors.indexOf(email) == -1 && is_submit == true && !reg_exp.test(email.toLowerCase())"
+          >Please enter valid email address</span
+        >
+        <div class="icon-input">
+          <ion-input
+            type="{{passwordType}}"
+            placeholder="Password"
+            [(ngModel)]="password"
+          ></ion-input>
+          <span class="icos">
+            <ion-icon name="lock-closed-outline"></ion-icon>
+          </span>
+          <span
+            class="ico-eye"
+            *ngIf="passwordType == 'password'"
+            (click)="hidePassword()"
+          >
+            <ion-icon name="eye-outline" (click)="showPassword()"></ion-icon>
+          </span>
+          <span
+            class="ico-eye"
+            *ngIf="passwordType == 'text'"
+            (click)="showPassword()"
+          >
+            <ion-icon
+              name="eye-off-outline"
+              (click)="hidePassword()"
+            ></ion-icon>
+          </span>
+        </div>
+        <span error *ngIf="errors.indexOf(password) >= 0 && is_submit == true"
+          >Please enter password</span
+        >
+        <ion-item lines="none" class="checkss">
+          <ion-label>Remember Me</ion-label>
+          <ion-checkbox color="primary" checked slot="start"></ion-checkbox>
+        </ion-item>
+        <div class="bottom-btns">
+          <!-- <ion-button color="primary" expand="full" shape="round"  routerLink="/home">Sign In</ion-button> -->
+          <ion-button
+            color="primary"
+            expand="full"
+            shape="round"
+            (click)="login()"
+            >Sign In</ion-button
+          >
+          <ion-button
+            color="primary"
+            expand="full"
+            fill="outline"
+            shape="round"
+            routerLink="/signup"
+            >Create New Account</ion-button
+          >
+        </div>
+        <p class="fort-txt">
+          If you forgot password? <br />
+          <a href="javascript:void(0);" (click)="hide()"> Recover Now </a>
+        </p>
+      </div>
+    </div>
+
+    <div class="bottom-all" *ngIf="hide_social_connect == 0">
+    <!-- <div class="bottom-all"> -->
+      <div class="or-ss">
+        <span> Sign Up with </span>
+      </div>
+      <div class="bottom-btns flex-ss">
+        <ion-button
+          color="medium"
+          expand="full"
+          fill="outline"
+          shape="round"
+          (click)="googleSignIn()"
+          ><img
+            src="assets/images/google.png"
+            class="icon-cs"
+          />Google</ion-button
+        >
+       <!--  <ion-button
+          color="medium"
+          expand="full"
+          fill="outline"
+          shape="round"
+          (click)="fbLogin()"
+          ><img
+            src="assets/images/facebook.png"
+            class="icon-cs"
+          />Facebook</ion-button
+        > -->
+      </div>
+    </div>
+  </div>
+</ion-content>
+<div class="forgot-box" *ngIf="hideMe">
+  <div class="top-all forg-bx">
+    <div class="desc">
+      <h3>
+        Forgot Password
+        <span class="rift-cl" (click)="hide()">
+          <ion-icon name="close-outline"></ion-icon>
+        </span>
+      </h3>
+      <p>
+        Please enter your email address. We will email you a link to retrieve
+        your password.
+      </p>
+    </div>
+    <div class="form-logn">
+      <div class="icon-input">
+        <ion-input
+          placeholder="Email Address here..."
+          [(ngModel)]="forgot_email"
+        ></ion-input>
+        <span class="icos"> <ion-icon name="mail-outline"></ion-icon> </span>
+      </div>
+      <span
+        error
+        *ngIf="errors.indexOf(forgot_email) >= 0 && is_submit_forgot == true"
+        >Please enter email address</span
+      >
+      <span
+        error
+        *ngIf="errors.indexOf(forgot_email) == -1 && is_submit_forgot == true && !reg_exp.test(forgot_email.toLowerCase())"
+        >Please enter valid email address</span
+      >
+      <div class="bottom-btns">
+        <ion-button
+          color="primary"
+          expand="full"
+          shape="round"
+          (click)="forgotPassword()"
+          >Send</ion-button
+        >
+      </div>
+    </div>
+  </div>
+</div>

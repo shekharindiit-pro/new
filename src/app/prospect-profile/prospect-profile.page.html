@@ -1,0 +1,366 @@
+<ion-header [translucent]="false" class="header-home" align-title="center">
+  <ion-toolbar lines="none">
+    <ion-buttons
+      slot="start"
+      class="bg-back"
+      href="javascript:void(0);"
+      (click)="gotoBack()"
+    >
+      <ion-icon name="chevron-back-outline"></ion-icon>
+    </ion-buttons>
+    <ion-title class="ttl-center"> Prospect Details </ion-title>
+    <!-- <ion-icon
+      slot="end"
+      (click)="addoppClick()"
+      name="ellipsis-vertical-outline"
+    ></ion-icon> -->
+  </ion-toolbar>
+  <!-- <div opBox *ngIf="addopp">
+    <div *ngIf="opprtunity_added == 0" (click)="addRemoveFav()">
+      <ion-icon name="add-circle"></ion-icon> Add to Favorites
+    </div>
+    <div *ngIf="opprtunity_added == 1" (click)="addRemoveFav()">
+      <ion-icon name="close-circle"></ion-icon> Remove from Favorites
+    </div>
+  </div> -->
+</ion-header>
+
+<ion-content>
+  <div class="content-bordr">
+    <div class="cenr-img-edt">
+      <div class="cent-img">
+        <img
+          src="{{main_web_url}}assets/images/profile.jfif"
+          class="user_image1"
+        />
+        <label for="uplod-im" class="icon-pro">
+          <ion-icon
+            (click)="linkedIn(prospect_info?.linkedin_url)"
+            name="logo-linkedin"
+          ></ion-icon>
+        </label>
+         <img src="assets/images/fav-star.png" class="starticon" *ngIf="opprtunity_added == 1" />
+      </div>
+      <h3>{{ prospect_info?.first_name }} {{ prospect_info?.last_name }}</h3>
+      <p>{{ prospect_info?.title }}, {{ prospect_info?.company }}</p>
+      <h3 class="score" *ngIf="engagement_score!=null">
+        Score: {{ engagement_score }}
+      </h3>
+    </div>
+   <div iconspropest *ngIf="logged_in_user_id == prospect_info?.user_id">
+
+       <ion-buttons *ngIf="opprtunity_added == 0" (click)="addRemoveFav()">
+         <img src="assets/images/icon5.svg"/>
+       </ion-buttons>
+
+       <ion-buttons *ngIf="opprtunity_added == 1" (click)="addRemoveFav()">
+         <img src="assets/images/icon5-filled.svg"/>
+       </ion-buttons>
+
+       <ion-buttons (click)="hideNew(prospectNotes?.notes?prospectNotes.notes:'',prospectNotes?.updated_at)">
+         <img src="assets/images/icon6.svg"/>
+       </ion-buttons>
+         <ion-buttons (click)="toggleClass()">
+         <img src="assets/images/icon7.svg"/>
+       </ion-buttons>
+       <span *ngIf="errors.indexOf(reply)>=0">
+        <ion-buttons
+          *ngIf="key_expired == 0 && !isEmpty(prospect_info?.woodpeck_user_id) && integrated_woodpeck_user_id == prospect_info?.woodpeck_user_id; else elseBlock "
+          routerLink="/prospect-profile/{{prospect_id}}/editprospect"
+        ><img src="assets/images/icon8.svg"/></ion-buttons>
+
+        <ng-template #elseBlock>
+          <ion-buttons
+            *ngIf="prospect_info?.uploaded_by_csv == 1 && isEmpty(prospect_id) "
+            routerLink="/prospect-profile-using/{{prospect_email}}/editprospect-using"
+            name="create-outline"
+          ><img src="assets/images/icon8.svg"/></ion-buttons>
+        </ng-template>
+       </span>
+       <span *ngIf="errors.indexOf(reply)==-1">
+        <ion-buttons routerLink="/reply-prospect-profile/{{prospect_id}}/replyeditprospect"
+        ><img src="assets/images/icon8.svg"/></ion-buttons>        
+       </span>
+     </div>
+    <div infoBox mt20>
+      <h4 class="main-sst">
+        Basic Information
+       
+      </h4>
+      <div class="rule-field" *ngIf="prospect_info?.opens">
+        <p class="nres">Opens: <span> {{ prospect_info?.opens }} </span></p>
+      </div>
+     <!--  <div class="rule-field" *ngIf="prospect_info?.clicks">
+        <p class="nres">Clicks: <span>{{ prospect_info?.clicks }}</span></p>
+      </div> -->
+      <div class="rule-field" *ngIf="prospect_info?.phone">
+        <p class="nres">Phone: <span> {{ prospect_info.phone }} </span></p>
+        <a
+          href="javascript:void(0);"
+          (click)="callDialer(prospect_info.phone,prospect_info)"
+          slot="end"
+          class="btn-call"
+          *ngIf="!isEmpty(prospect_info.phone)"
+        >
+          <ion-icon name="call"></ion-icon>
+        </a>
+      </div>
+      <div class="rule-field" *ngIf="prospect_info?.office_no">
+        <p class="nres">Office: <span> {{ prospect_info.office_no }} </span></p>
+        <a
+          href="javascript:void(0);"
+          (click)="callDialer(prospect_info.office_no,prospect_info)"
+          slot="end"
+          class="btn-call picw"
+          *ngIf="!isEmpty(prospect_info.office_no)"
+        >
+          <img src="assets/images/telephone.png" />
+        </a>
+      </div>
+      <div class="rule-field" *ngIf="prospect_info?.prospect_email">
+        <p class="nres">
+          Email: <span> {{ prospect_info.prospect_email }} </span>
+        </p>
+      </div>
+      <div class="rule-field" *ngIf="prospect_info?.last_contacted">
+        <p class="nres">
+          Last Engaged:
+          <span> {{ prospect_info?.last_contacted | amTimeAgo}} </span>
+        </p>
+      </div>
+    </div>
+
+    <div infoBox>
+      <h4 class="main-sst">
+        More Information
+      
+      </h4>
+      <div class="rule-field" *ngIf="prospect_info?.linkedin_url">
+        <p class="nres">
+          LinkedIn:
+          <span (click)="linkedIn(prospect_info?.linkedin_url)">
+            {{prospect_info?.linkedin_url}}
+          </span>
+        </p>
+      </div>
+      <div class="rule-field" *ngIf="prospect_info?.title">
+        <p class="nres">
+          Title: <span> {{prospect_info?.title}} </span>
+        </p>
+      </div>
+      <div class="rule-field" *ngIf="prospect_info?.address">
+        <p class="nres">Address: <span> {{prospect_info?.address}} </span></p>
+      </div>
+      <div class="rule-field" *ngIf="prospect_info?.city">
+        <p class="nres">City: <span> {{prospect_info?.city}} </span></p>
+      </div>
+      <div class="rule-field" *ngIf="prospect_info?.state">
+        <p class="nres">State: <span> {{prospect_info?.state}} </span></p>
+      </div>
+      <div class="rule-field" *ngIf="prospect_info?.country">
+        <p class="nres">Country: <span> {{prospect_info?.country}} </span></p>
+      </div>
+      <div class="rule-field" *ngIf="prospect_info?.status">
+        <p class="nres">Status: <span> {{prospect_info?.status}} </span></p>
+      </div>
+      <div class="rule-field" *ngIf="prospect_info?.industry">
+        <p class="nres">Industry: <span> {{prospect_info?.industry}} </span></p>
+      </div>
+      <div class="rule-field" *ngIf="prospect_info?.website">
+        <p class="nres">Website: <span> {{prospect_info?.website}} </span></p>
+      </div>
+      <div class="rule-field props-nts-main" *ngIf="prospectNotes?.length>0">
+         <p class="nres">Notes:</p>
+        <span *ngFor="let prospectNote of prospectNotes; let i=index">
+          <p class="nres">
+            <span>{{i+1}}. {{prospectNote.notes}} </span>
+          </p>
+           <p class="lst-updtd mrg_btm">
+               <span><img src="assets/images/history-iconblue.svg"></span><span>  {{prospectNote.updated_at}}  </span>
+            </p>
+        </span>        
+      </div>
+      <span *ngIf="errors.indexOf(snippets)==-1">
+          <div class="rule-field" *ngFor="let snippet of snippets; let i=index">
+            <p class="nres">{{snippet?.label}}: 
+              <span> 
+                <span *ngIf="i == 0"> {{ snippt1 > 60? (snippet?.value | slice: 0:60) + '..' : snippet?.value }} </span>
+                <span *ngIf="i == 1"> {{ snippt2 > 60? (snippet?.value | slice: 0:60) + '..' : snippet?.value }} </span>
+                <span *ngIf="i == 2"> {{ snippt3 > 60? (snippet?.value | slice: 0:60) + '..' : snippet?.value }} </span>
+                <span *ngIf="i == 3"> {{ snippt4 > 60? (snippet?.value | slice: 0:60) + '..' : snippet?.value }}  </span>
+                <span *ngIf="i == 4"> {{ snippt5 > 60? (snippet?.value | slice: 0:60) + '..' : snippet?.value }} </span>
+                <span *ngIf="i == 5"> {{ snippt6 > 60? (snippet?.value | slice: 0:60) + '..' : snippet?.value }} </span>
+                <span *ngIf="i == 6"> {{ snippt7 > 60? (snippet?.value | slice: 0:60) + '..' : snippet?.value }} </span>
+                <span *ngIf="i == 7"> {{ snippt8 > 60? (snippet?.value | slice: 0:60) + '..' : snippet?.value }} </span>
+                <span *ngIf="i == 8"> {{ snippt9 > 60? (snippet?.value | slice: 0:60) + '..' : snippet?.value }} </span>
+                <span *ngIf="i == 9"> {{ snippt10 > 60? (snippet?.value | slice: 0:60) + '..' : snippet?.value }} </span>
+                <span *ngIf="i == 10"> {{ snippt11 > 60? (snippet?.value | slice: 0:60) + '..' : snippet?.value }} </span>
+                <span *ngIf="i == 11"> {{ snippt12 > 60? (snippet?.value | slice: 0:60) + '..' : snippet?.value }} </span>
+                <span *ngIf="i == 12"> {{ snippt13 > 60? (snippet?.value | slice: 0:60) + '..' : snippet?.value }} </span>
+                <span *ngIf="i == 13"> {{ snippt14 > 60? (snippet?.value | slice: 0:60) + '..' : snippet?.value }} </span>
+                <span *ngIf="i == 14"> {{ snippt15 > 60? (snippet?.value | slice: 0:60) + '..' : snippet?.value }} </span>
+               
+                  <span *ngIf="snippet?.value.length > 60" (click)="toggleSkil(i+1)">
+                    <span class="redTxt" *ngIf="i == 0">{{ showTxt1 }} </span>
+                    <span class="redTxt" *ngIf="i == 1">{{ showTxt2 }} </span>
+                    <span class="redTxt" *ngIf="i == 2">{{ showTxt3 }} </span>
+                    <span class="redTxt" *ngIf="i == 3">{{ showTxt4 }} </span>
+                    <span class="redTxt" *ngIf="i == 4">{{ showTxt5 }} </span>
+                    <span class="redTxt" *ngIf="i == 5">{{ showTxt6 }} </span>
+                    <span class="redTxt" *ngIf="i == 6">{{ showTxt7 }} </span>
+                    <span class="redTxt" *ngIf="i == 7">{{ showTxt8 }} </span>
+                    <span class="redTxt" *ngIf="i == 8">{{ showTxt9 }} </span>
+                    <span class="redTxt" *ngIf="i == 9">{{ showTxt10 }} </span>
+                    <span class="redTxt" *ngIf="i == 10">{{ showTxt11 }} </span>
+                    <span class="redTxt" *ngIf="i == 11">{{ showTxt12}} </span>
+                    <span class="redTxt" *ngIf="i == 12">{{ showTxt13 }} </span>
+                    <span class="redTxt" *ngIf="i == 13">{{ showTxt14 }} </span>
+                    <span class="redTxt" *ngIf="i == 14">{{ showTxt15 }} </span>
+                  </span> 
+              </span>
+            </p>
+  
+          </div>
+      </span>
+      
+     
+      
+    </div>
+    <div  infoBox  *ngIf="(errors.indexOf(clicked_url)==-1 && clicked_url?.length>0) || (errors.indexOf(callHistory)==-1 && callHistory?.length>0)">
+      <h4 class="main-sst">Engagement History</h4>
+      <div class="engmnt-nts-main" *ngIf="(errors.indexOf(callHistory)==-1 && callHistory?.length>0)">
+           <div class="campbox engmnt-nts-box" *ngFor="let call_history of callHistory; let i=index">
+                <a
+                    href="javascript:void(0);"
+                    class="add-notes"  (click)="hide(i,call_history?.notes?call_history.notes:'',call_history?.id,call_history?.updated_at)">
+                    <span><img src="assets/images/doc-icon.svg"></span>
+                  </a>
+            <div class="rule-field">
+              <p class="nres"><span class="engmnt-ic"><ion-icon name="call"></ion-icon></span> {{ call_history?.created_at}} </p>
+            </div>
+            <div class="rule-field engmnt-nts-fld">
+              <p class="nres">
+               Notes:
+               <span class="ngmnt-nts-ds">{{call_history?.notes?call_history.notes:'N/A'}}</span> 
+              </p>
+            </div>
+          </div>
+
+      </div>
+      
+      <div class="campbox" *ngFor="let ur of clicked_url">
+        <div class="rule-field" *ngIf="ur.type == 1">
+          <p class="nres">
+            URL Clicked: <span (click)="linkedIn(ur.clicks_url)"> {{ur.clicks_url}} </span>
+          </p>
+        </div>
+        <div class="rule-field" *ngIf="ur.type == 2">
+          <p class="nres">
+            Opened <span> step {{ur.clicks_url}} </span> 
+          </p>
+        </div>
+        <div class="rule-field"  *ngIf="ur.type == 1">
+          <p class="nres">Clicked At: <span> {{ur.clicked_at}} </span></p>
+        </div>
+         <div class="rule-field"  *ngIf="ur.type == 2">
+          <p class="nres">At: <span> {{ur.clicked_at}} </span></p>
+        </div>
+      </div>
+    </div>
+    <div
+      infoBox
+      *ngIf="errors.indexOf(prospect_info?.campaigns_details)==-1 && prospect_info.campaigns_details?.length>0"
+    >
+      <h4 class="main-sst">Campaign Information 
+         <p class="nres1 campain_email_sents" *ngIf="prospect_info.emails_sent>0">Emails Sent : <span> {{prospect_info.emails_sent}} </span> </p>
+      </h4>
+       
+      <div class="campbox" *ngFor="let key of prospect_info.campaigns_details">
+        <div class="rule-field">
+          <p class="nres">Name: <span> {{key.campaign_name}} </span></p>
+        </div>
+        
+        <div class="rule-field">
+          <p class="nres">Status: <span> {{key.campaign_status}} </span></p>
+        </div>
+        <!-- <div class="rule-field">
+          <p class="nres">
+            Interest: <span> {{key.interested?.replace('_', ' ')}} </span>
+          </p>
+        </div> -->
+      </div>
+    </div>
+    
+  </div>
+</ion-content>
+
+
+
+<div class="add-notes-pop" *ngIf="hideMe">
+  <div class="box-act">
+    <a class="pop-close-btn" (click)="hide1()"
+            ><ion-icon name="close-outline"></ion-icon></a>
+    <h4>{{notesTitle}} </h4>
+    <div class="form-activy">
+      <div class="forms-ss">
+        <ion-textarea
+          rows="8"
+          class="bordr-in" [(ngModel)]="callhisnote" ></ion-textarea>
+      </div>
+      <ion-row class="mn-5">
+        <ion-col size="12">
+          <ion-button
+            color="primary"
+            expand="full"
+            shape="round"
+            (click)="savehisNotes()"
+            >Save</ion-button
+          >
+        </ion-col>
+       
+      </ion-row>
+      
+    </div>
+  </div>
+</div>
+
+<div class="add-notes-pop" *ngIf="hideMe1">
+  <div class="box-act">
+    <a class="pop-close-btn" (click)="hide2()"
+            ><ion-icon name="close-outline"></ion-icon></a>
+    <h4>{{prosnotesTitle}} </h4>
+    <div class="form-activy">
+      <div class="forms-ss">
+        <ion-textarea
+          rows="8"
+          class="bordr-in" [(ngModel)]="prosNotes" ></ion-textarea>
+      </div>
+      <ion-row class="mn-5">
+        <ion-col size="12">
+          <ion-button
+            color="primary"
+            expand="full"
+            shape="round"
+            (click)="saveprosNotes()"
+            >Save</ion-button
+          >
+        </ion-col>
+       
+      </ion-row>
+      
+    </div>
+  </div>
+</div>
+<div class="add-notes-pop modallists" *ngIf="hideMe11">
+  <div class="box-act  ">
+  <div class="modal-header">
+
+    <h4>Push this prospect to CRM</h4>
+        <a class="pop-close-btn" (click)="toggleClass()"
+            ><ion-icon name="close-outline"></ion-icon></a>
+    </div>
+      <div class="modal-body p30 ion-text-center" style="color: black;">
+       Coming Soon
+      </div>
+  </div> 
+</div>

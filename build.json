@@ -1,0 +1,11 @@
+{
+  "android": {
+    "release": {
+      "keystore": "my-release-key.keystore",
+      "storePassword": "Nerdwise@123",
+      "alias": "alias_name",
+      "password": "Nerdwise@123",
+      "keystoreType": "jks"
+    }
+  }
+}

@@ -1,0 +1,40 @@
+buildscript {
+    repositories {
+        mavenCentral()
+        google()
+    }
+    dependencies {
+        classpath "com.google.gms:google-services:4.4.2"
+    }
+}
+repositories {
+    mavenCentral()
+    google()
+}
+dependencies {
+    // Load system enviroment defined values, or, if unavailable, plugin defaults
+    def ANDROID_FIREBASE_BOM_VERSION = System.getenv('ANDROID_FIREBASE_BOM_VERSION') ?: '32.7.0'
+    try {
+        // Load configuration from install variables (package.json) two directories above
+        def PLUGIN_CONFIG = new groovy.json.JsonSlurper().parseText(file("${projectDir}/../../package.json").text).cordova.plugins['cordova-plugin-fcm-with-dependecy-updated']
+        ANDROID_FIREBASE_BOM_VERSION = PLUGIN_CONFIG.ANDROID_FIREBASE_BOM_VERSION
+    } catch(Exception e0) {
+        try {
+            // Load configuration from install variables (package.json) three directories above
+            def PLUGIN_CONFIG = new groovy.json.JsonSlurper().parseText(file("${projectDir}/../../../package.json").text).cordova.plugins['cordova-plugin-fcm-with-dependecy-updated']
+            ANDROID_FIREBASE_BOM_VERSION = PLUGIN_CONFIG.ANDROID_FIREBASE_BOM_VERSION
+        } catch(Exception e1) {
+            def WARNING_STYLE = "${(char)27}[33;49"+"m"
+            def DEFAULT_STYLE = "${(char)27}[39;49"+"m"
+            print(WARNING_STYLE+"FCMPlugin: Plugin install variables are not accessible, as package.json was unreachable/unreadable."+DEFAULT_STYLE)
+        }
+    }
+    // Override config with project values if available
+    ANDROID_FIREBASE_BOM_VERSION = rootProject.hasProperty('ANDROID_FIREBASE_BOM_VERSION') ? rootProject.ext.ANDROID_FIREBASE_BOM_VERSION : ANDROID_FIREBASE_BOM_VERSION
+    implementation platform("com.google.firebase:firebase-bom:${ANDROID_FIREBASE_BOM_VERSION}")
+    implementation "com.google.firebase:firebase-messaging"
+}
+// Apply Google Services plugin
+if (!project.plugins.hasPlugin('com.google.gms.google-services')) {
+    apply plugin: 'com.google.gms.google-services'
+}

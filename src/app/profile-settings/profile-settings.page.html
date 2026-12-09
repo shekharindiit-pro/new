@@ -1,0 +1,79 @@
+<ion-header [translucent]="false" class="header-home" align-title="center">
+  <ion-toolbar lines="none">
+    <ion-buttons slot="start" class="bg-back" href="javascript:void(0);" routerLink="/manage-profile2">
+		<ion-icon name="chevron-back-outline"></ion-icon>
+	</ion-buttons>
+	<ion-title class="ttl-left">
+		Manage Profile
+	</ion-title>
+	<ion-buttons slot="end" class="bg-back logout" (click)="logout()">
+		<ion-icon name="log-out-outline"></ion-icon>
+	</ion-buttons>
+   </ion-toolbar>
+</ion-header>
+
+<ion-content>
+	<div class="content-bordr">
+		<div class="cenr-img-edt">
+			<div class="cent-img" *ngIf="is_image_selected">
+				
+				<img [src]="sanitizer.bypassSecurityTrustResourceUrl(win.Ionic.WebView.convertFileSrc(image_url))">
+
+				<ion-icon name="create-outline" (click)="selectImage()"></ion-icon>
+				
+			</div>
+			<div class="cent-img" *ngIf="!is_image_selected">
+				<img *ngIf="errors.indexOf(logged_in_user_data?.profile_pic)>=0" src="{{main_web_url}}assets/images/profile.jfif" class="user_image1">
+				<img *ngIf="errors.indexOf(logged_in_user_data?.profile_pic)==-1" src="{{images_url}}/{{logged_in_user_data?.profile_pic}}" class="user_image1">
+				<ion-icon name="create-outline" (click)="selectImage()"></ion-icon>
+				
+			</div>
+		</div>
+		<h4 class="ttl-with"> <span> Basic Information </span> </h4>
+		<div class="form-activy">
+			<ion-row class="mn-5">
+				<ion-col size="6">
+					<div class="forms-ss">
+						<label> First Name</label>
+						<ion-input placeholder="" class="bordr-in" value="{{logged_in_user_data?.first_name}}"  [(ngModel)]="first_name"></ion-input>
+					</div>
+					<span error *ngIf="errors.indexOf(first_name) >= 0 && is_submit == true">Please enter first name</span>
+				</ion-col>
+				<ion-col size="6">
+					<div class="forms-ss">
+						<label> Last Name </label>
+						<ion-input placeholder="" class="bordr-in" value="{{logged_in_user_data?.last_name}}" [(ngModel)]="last_name"></ion-input>
+					</div>
+					<span error *ngIf="errors.indexOf(last_name) >= 0 && is_submit == true">Please enter last name</span>
+				</ion-col>
+			</ion-row>
+			<div class="forms-ss">
+				<label>Email </label>
+				<ion-input placeholder="" class="bordr-in" value="{{logged_in_user_data?.email}}" [(ngModel)]="email"></ion-input>
+			</div>
+			<span error *ngIf="errors.indexOf(email) >= 0 && is_submit == true">Please enter  email address</span>
+			<span error *ngIf="errors.indexOf(email) == -1 && is_submit == true && !reg_exp.test(email.toLowerCase())">Please enter valid email address</span>
+			<div class="forms-ss">
+				<label>Title </label>
+				<ion-input placeholder="" class="bordr-in" value="{{logged_in_user_data?.profile_title}}" [(ngModel)]="profile_title"></ion-input>
+			</div>
+			<span error *ngIf="errors.indexOf(profile_title) >= 0 && is_submit == true">Please enter title</span>
+			<div class="forms-ss">
+				<label>Company </label>
+				<ion-input placeholder="" class="bordr-in" value="{{logged_in_user_data?.company}}" [(ngModel)]="company"></ion-input>
+			</div>
+			<div class="forms-ss">
+				<label> Description  </label>
+				<ion-textarea rows="6" class="bordr-in" value="{{logged_in_user_data?.profile_description}}" [(ngModel)]="profile_description"></ion-textarea>
+			</div>
+			<ion-row class="mn-5">
+				<ion-col size="6">
+					<ion-button color="medium" expand="full" shape="round" routerLink="/manage-profile2">Cancel</ion-button>
+				</ion-col>
+				<ion-col size="6">
+					<ion-button color="primary" expand="full" shape="round" (click)="update_profile()">Save Changes</ion-button>
+				</ion-col>
+			</ion-row>
+		</div>
+	</div>
+</ion-content>

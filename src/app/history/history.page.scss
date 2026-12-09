@@ -1,0 +1,91 @@
+ion-header
+{
+	ion-toolbar
+	{
+		--min-height: 56px
+	}
+	[search]
+	{
+		position: absolute;
+    top: 17px;
+    right: 45px;
+    left: 16px;
+    z-index: 999;
+	ion-searchbar
+{
+--box-shadow: 0px 0px 10px rgba(0,0,0,0.07);
+        --border-radius: 8px;
+padding: 0;
+}
+}
+}
+ion-content {
+	position:relative; 
+	.list-all {
+		padding: 10px 15px;
+		padding-bottom: 70px;
+		ion-item {
+			padding: 8px 15px;
+			border-bottom: 1px solid #F0F0F0;
+			--padding-start: 7px;
+			--padding-end: 0;
+			padding-left: 0px;
+			padding-right: 0px;
+			ion-avatar  {
+				width: 55px;
+				height: 55px;
+				margin-right: 13px;
+				margin-top: 0px;
+				margin-bottom: 0px;
+			}
+			ion-label h2 {
+				font-size: 15px;
+				color: #1C1C1C;
+				font-weight: 600;
+				letter-spacing: 0.2px;
+			}
+			p {
+				font-size: 10px;
+				color: #C3C3C3;
+				margin-top: 2px;
+			}
+			p.text-ttl {
+				font-size: 11px;
+				font-weight: 500;
+				margin: 0px;
+				color: #8e8e8e;
+			}
+			.btn-call {
+				margin: 0px;
+				margin-right: -10px;
+			}
+			&:last-child {
+				border-bottom: 0px;
+			}
+		}
+	}
+	
+	.dail-btn {
+		position: fixed;
+		z-index: 11;
+		bottom: 30px;
+		left: 0;
+		right: 0;
+		background: #48C77E;
+		width: 116px;
+		text-align: center;
+		margin: 0 auto;
+		font-size: 15px;
+		color: #fff;
+		text-decoration: none;
+		font-weight: 600;
+		padding: 13px 0;
+		border-radius: 50px;
+		box-shadow: 0px 15px 15px rgb(8 37 50 / 3%);
+		img {
+			width: 17px;
+			vertical-align: middle;
+			margin-right: 4px;
+		}
+	}
+}

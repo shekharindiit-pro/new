@@ -1,0 +1,182 @@
+<!--ion-header>
+  <ion-toolbar>
+    <ion-title>login</ion-title>
+  </ion-toolbar>
+</ion-header-->
+
+<ion-content>
+  <div class="login-con">
+    <div class="top-all">
+      <div class="back-bt">
+        <a href="javascript:void(0)" class="back-b" routerLink="/before-login"
+          ><ion-icon name="chevron-back-outline"></ion-icon>
+        </a>
+      </div>
+      <div class="desc">
+        <span> Welcome </span>
+        <h3>Sign Up</h3>
+        <p>Continue to create a PeopleLinx account</p>
+      </div>
+      <div class="form-logn">
+        <ion-row class="neg-5">
+          <ion-col size="6">
+            <div class="icon-input">
+              <ion-input
+                placeholder="First Name"
+                [(ngModel)]="first_name"
+              ></ion-input>
+
+              <span class="icos">
+                <ion-icon name="person-outline"></ion-icon>
+              </span>
+            </div>
+            <span
+              error
+              *ngIf="errors.indexOf(first_name) >= 0 && is_submit == true"
+              >Please enter first name</span
+            >
+          </ion-col>
+          <ion-col size="6">
+            <div class="icon-input">
+              <ion-input
+                placeholder="Last Name"
+                [(ngModel)]="last_name"
+              ></ion-input>
+              <span class="icos">
+                <ion-icon name="person-outline"></ion-icon>
+              </span>
+            </div>
+            <span
+              error
+              *ngIf="errors.indexOf(last_name) >= 0 && is_submit == true"
+              >Please enter last name</span
+            >
+          </ion-col>
+        </ion-row>
+        <div class="icon-input">
+          <!-- <ion-select interface="popover" value="nes" slot="start" class="phone-code">
+						<ion-select-option value="nes">+44</ion-select-option>
+						<ion-select-option value="n64">+91</ion-select-option>
+						<ion-select-option value="ps">+92</ion-select-option>
+						<ion-select-option value="genesis">+93</ion-select-option>
+						<ion-select-option value="saturn">+94</ion-select-option>
+					</ion-select> -->
+          <ion-input
+            placeholder="1234 567 890"
+            [(ngModel)]="phone"
+            maxlength="10"
+            pattern="[0-9]{7}"
+          ></ion-input>
+          <span class="icos"> <ion-icon name="call-outline"></ion-icon> </span>
+        </div>
+        <span error *ngIf="errors.indexOf(phone) >= 0 && is_submit == true">
+          Please enter phone number</span
+        >
+        <span
+          error
+          *ngIf="errors.indexOf(phone) == -1 && is_submit == true && !phone_regex.test(phone)"
+        >
+          Please enter valid phone number</span
+        >
+        <div class="icon-input">
+          <ion-input
+            placeholder="Email Address here..."
+            [(ngModel)]="email"
+          ></ion-input>
+          <span class="icos"> <ion-icon name="mail-outline"></ion-icon> </span>
+        </div>
+        <span error *ngIf="errors.indexOf(email) >= 0 && is_submit == true"
+          >Please enter email address</span
+        >  <span
+          error
+          *ngIf="errors.indexOf(email) == -1 && is_submit == true && !reg_exp.test(email.toLowerCase())"
+          >Please enter valid email address</span
+        >
+        <div class="icon-input">
+          <ion-input
+            type="{{passwordType}}"
+            placeholder="Password"
+            [(ngModel)]="password"
+          ></ion-input>
+          <span class="icos">
+            <ion-icon name="lock-closed-outline"></ion-icon>
+          </span>
+          <span
+            class="ico-eye"
+            *ngIf="passwordType == 'password'"
+            (click)="hidePassword()"
+          >
+            <ion-icon name="eye-outline" (click)="showPassword()"></ion-icon>
+          </span>
+          <span
+            class="ico-eye"
+            *ngIf="passwordType == 'text'"
+            (click)="showPassword()"
+          >
+            <ion-icon
+              name="eye-off-outline"
+              (click)="hidePassword()"
+            ></ion-icon>
+          </span>
+        </div>
+        <span error *ngIf="errors.indexOf(password) >= 0 && is_submit == true"
+          >Please enter password</span
+        >
+        <span
+          error
+          *ngIf="errors.indexOf(password) == -1 && is_submit == true && !password_regex.test(password)"
+        >
+          Your password must have 8 characters, minimum of 1 letter and 1
+          special character</span
+        >
+        <div class="flexNew">
+           <ion-checkbox [(ngModel)]="terms"></ion-checkbox>
+           <h4>I agree to the <span (click)="goTo('https://www.peoplelinx.com/privacy-terms')">Privacy & Terms of Use</span></h4>
+           
+        </div>
+        <span error *ngIf="is_submit == true && terms== false">Please agree to Privacy & Terms of Use </span>
+        <div class="bottom-btns">
+          <ion-button color="primary" expand="full" (click)="signup()"
+            >Create New Account</ion-button
+          >
+        </div>
+        <p class="fort-txt">
+          Already have an account? <br />
+         <!--  <a href="javascript:void(0);" routerLink="/after-signup"> Sign in </a> -->
+          <a href="javascript:void(0);" routerLink="/login"> Sign in </a>
+        </p>
+      </div>
+    </div>
+
+    <div class="bottom-all" *ngIf="hide_social_connect == 0">
+   <!--  <div class="bottom-all"> -->
+      <div class="or-ss">
+        <span> Sign Up with </span>
+      </div>
+      <div class="bottom-btns flex-ss">
+        <ion-button
+          color="medium"
+          expand="full"
+          fill="outline"
+          shape="round"
+          (click)="googleSignIn()"
+          ><img
+            src="assets/images/google.png"
+            class="icon-cs"
+          />Google</ion-button
+        >
+       <!--  <ion-button
+          color="medium"
+          expand="full"
+          fill="outline"
+          shape="round"
+          (click)="fbLogin()"
+          ><img
+            src="assets/images/facebook.png"
+            class="icon-cs"
+          />Facebook</ion-button
+        > -->
+      </div>
+    </div>
+  </div>
+</ion-content>
